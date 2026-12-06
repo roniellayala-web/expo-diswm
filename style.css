@@ -1,0 +1,370 @@
+/* 1. CONFIGURACIÓN GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #070913; /* Fondo oscuro futurista */
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Contenedor central para alinear el contenido */
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 2. ENCABEZADO Y MENÚ DE NAVEGACIÓN */
+        header {
+            background-color: rgba(13, 17, 29, 0.95);
+            border-bottom: 2px solid #00f2fe;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-caja {
+            background: linear-gradient(135deg, #00f2fe, #0066ff);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .logo-texto {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .logo-texto span {
+            color: #00f2fe;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.activo {
+            color: #00f2fe;
+        }
+
+        /* 3. BOTONES PERSONALIZADOS */
+        .boton {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .boton:hover {
+            transform: translateY(-2px);
+        }
+
+        .boton-cyan {
+            background-color: #00f2fe;
+            color: #000;
+        }
+
+        .boton-gold {
+            background-color: #ffb700;
+            color: #000;
+        }
+
+        .boton-outline {
+            background-color: transparent;
+            border: 2px solid #00f2fe;
+            color: #00f2fe;
+        }
+
+        .boton-outline:hover {
+            background-color: rgba(0, 242, 254, 0.1);
+        }
+
+        /* 4. TARJETAS (CARDS) GENERALES */
+        .tarjeta {
+            background-color: #0d111d;
+            border: 1px solid #1a233a;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta-hover:hover {
+            border-color: #00f2fe;
+        }
+
+        /* 5. TÍTULOS DE SECCIÓN */
+        .titulo-seccion {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-seccion {
+            color: #00f2fe;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* 6. PÁGINA: INICIO - HERO SECTION */
+        .hero {
+            padding-top: 130px;
+            padding-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-titulo span {
+            color: #00f2fe;
+        }
+
+        .hero-descripcion {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-imagen img {
+            width: 100%;
+            height: 400px;
+            object-fit: fill;
+            border-radius: 20px;
+            border: 2px solid #00f2fe;
+        }
+
+        /* 7. SECCIÓN VIDEO DE PRESENTACIÓN */
+        .seccion-video {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .contenedor-video {
+            position: relative;
+            max-width: 800px;
+            margin: 20px auto 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #1a233a;
+        }
+
+        .contenedor-video img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .boton-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: #00f2fe;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* 8. REJILLAS Y COLUMNAS (GRID) */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .icono-caja {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 242, 254, 0.1);
+            color: #00f2fe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* Tarjeta de video pequeño */
+        .tarjeta-video-mini img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Noticias y Testimonios */
+        .noticia-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .noticia-item img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* 9. FORMULARIOS DE CONTÁCTANOS Y FILTROS */
+        .campo-grupo {
+            margin-bottom: 15px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .campo-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #070913;
+            border: 1px solid #1a233a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .campo-control:focus {
+            outline: none;
+            border-color: #00f2fe;
+        }
+
+        /* 10. OCULTAR Y MOSTRAR PÁGINAS */
+        .pagina {
+            display: none;
+        }
+
+        .pagina.activa {
+            display: block;
+        }
+
+        /* 11. PIE DE PÁGINA (FOOTER) */
+        footer {
+            background-color: #05070e;
+            border-top: 1px solid #1a233a;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* 12. ADAPTABILIDAD PARA MÓVILES (RESPONSIVE) */
+        @media (max-width: 768px) {
+            .hero, .grid-3, .grid-4, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none; /* Simplificado para celular */
+            }
+
+            .hero-titulo {
+                font-size: 28px;
+            }
+        }
