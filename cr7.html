@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header>
+        <div class="contenedor menu-header">
+            <!-- Logo de la Fundación -->
+            <div class="logo" onclick="mostrarPagina('inicio')">
+                <div class="logo-caja">CR7</div>
+                <div class="logo-texto">CR7 <span>FOUNDATION</span></div>
+            </div>
+
+            <!-- Menú de enlaces de páginas -->
+            <nav>
+                <ul>
+                    <li><a onclick="mostrarPagina('inicio')" id="link-inicio" class="activo">INICIO</a></li>
+                    <li><a onclick="mostrarPagina('inicio'); irASeccion('entrenamiento');">ENTRENAMIENTO</a></li>
+                    <li><a onclick="mostrarPagina('buscar-equipos')" id="link-buscar-equipos">BUSCAR EQUIPOS</a></li>
+                    <li><a onclick="mostrarPagina('contactanos')" id="link-contactanos">CONTACTO</a></li>
+                </ul>
+            </nav>
+
+            <!-- Botón de Acción -->
+            <button class="boton boton-cyan" onclick="mostrarMensaje('¡Gracias por tu interés en unirte a la Fundación CR7!')">
+                <i class="fa-solid fa-user-plus"></i> ¡ÚNETE!
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ======================================================== -->
+        <!-- PÁGINA 1: INICIO (HOME)                                  -->
+        <!-- ======================================================== -->
+        <div id="pagina-inicio" class="pagina activa">
+            
+            <!-- SECCIÓN HERO -->
+            <section class="contenedor hero">
+                <div>
+                    <span class="subtitulo-seccion">// PROGRAMA DE ALTO RENDIMIENTO</span>
+                    <h1 class="hero-titulo">
+                        FUNDACIÓN CRISTIANO RONALDO: <br>
+                        <span>TU FUTURO EN EL FÚTBOL COMIENZA AQUÍ.</span>
+                    </h1>
+                    <p class="hero-descripcion">
+                        Inscríbete y mejora tu juego para alcanzar el nivel profesional con entrenamientos y visorías reales.
+                    </p>
+                    <div class="hero-botones">
+                        <button class="boton boton-gold" onclick="mostrarMensaje('Formulario de inscripción abierto.')">
+                            <i class="fa-solid fa-crown"></i> ¡ÚNETE A LA FUNDACIÓN!
+                        </button>
+                        <button class="boton boton-outline" onclick="mostrarPagina('buscar-equipos')">
+                            <i class="fa-solid fa-magnifying-glass"></i> BUSCAR EQUIPOS
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-imagen">
+                    <!-- PUEDES CAMBIAR ESTA IMAGEN EN EL ATRIBUTO 'src' -->
+                    <img src="img\cr7.jpg" alt="Cristiano Ronaldo y Jóvenes">
+                </div>
+            </section>
+
+            <!-- SECCIÓN VÍDEO DE PRESENTACIÓN -->
+           <section class="seccion-video">
+    <div class="contenedor">
+        <span class="subtitulo-seccion">// PRESENTACIÓN OFICIAL</span>
+        <h2 class="titulo-seccion">VÍDEO DE PRESENTACIÓN DE LA FUNDACIÓN</h2>
+        
+        <div class="contenedor-video">
+            <!-- El enlace <a> envuelve a la imagen y al botón -->
+            <a href="https://youtu.be/0V_g1zNhbyA?si=-22Vgmiywq-xyxAU" target="_blank" class="enlace-video">
+                <img src="img/cr7 portada.jpg" alt="Portada video CR7">
+                <button type="button" class="boton-play">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </a>
+        </div>
+    </div>
+</section>
+
+            <!-- SECCIÓN ÁREA DE ENTRENAMIENTO -->
+            <section id="entrenamiento" style="padding: 50px 0;">
+                <div class="contenedor">
+                    <div style="text-align: center;">
+                        <span class="subtitulo-seccion">// METODOLOGÍA PROFESIONAL</span>
+                        <h2 class="titulo-seccion">ÁREA DE ENTRENAMIENTO</h2>
+                    </div>
+
+                    <!-- 3 Pilares -->
+                    <div class="grid-3">
+                        <div class="tarjeta tarjeta-hover">
+                            <div class="icono-caja"><i class="fa-solid fa-futbol"></i></div>
+                            <h3>1. MEJORA TÉCNICA</h3>
+                            <p style="color: #94a3b8; font-size: 13px; margin-top: 8px;">
+                                Ejercicios personalizados de control orientado, regate y definición en arco.
+                            </p>
+                        </div>
+
+                        <div class="tarjeta tarjeta-hover">
+                            <div class="icono-caja" style="color: #ffb700; background-color: rgba(255, 183, 0, 0.1);"><i class="fa-solid fa-chess"></i></div>
+                            <h3>2. TÁCTICAS Y ESTRATEGIA</h3>
+                            <p style="color: #94a3b8; font-size: 13px; margin-top: 8px;">
+                                Sesiones de vídeo interactivo y análisis de posicionado en campo.
+                            </p>
+                        </div>
+
+                        <div class="tarjeta tarjeta-hover">
+                            <div class="icono-caja" style="color: #10b981; background-color: rgba(16, 185, 129, 0.1);"><i class="fa-solid fa-dumbbell"></i></div>
+                            <h3>3. PREPARACIÓN FÍSICA</h3>
+                            <p style="color: #94a3b8; font-size: 13px; margin-top: 8px;">
+                                Rutinas de entrenamiento de potencia, salto vertical y planes de nutrición.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Detalle de Entrenamiento (Mini Carrusel) -->
+                    <div class="tarjeta" style="margin-top: 40px;">
+                        <h3 class="titulo-seccion" style="font-size: 20px;">DETALLE DE ENTRENAMIENTO (VÍDEO CARRUSEL)</h3>
+                        
+                        <div class="grid-4">
+                            <!-- Card Video 1 -->
+                            <div class="tarjeta-video-mini">
+                                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=400&q=80" alt="Regate">
+                                <h4 style="font-size: 14px;">Ejercicios de Regate</h4>
+                                <p style="color: #64748b; font-size: 12px;">Cambios de ritmo 1v1</p>
+                            </div>
+
+                            <!-- Card Video 2 -->
+                            <div class="tarjeta-video-mini">
+                                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=400&q=80" alt="Tiro">
+                                <h4 style="font-size: 14px;">Técnica de Tiro</h4>
+                                <p style="color: #64748b; font-size: 12px;">Potencia con ambas piernas</p>
+                            </div>
+
+                            <!-- Card Video 3 -->
+                            <div class="tarjeta-video-mini">
+                                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=400&q=80" alt="Análisis">
+                                <h4 style="font-size: 14px;">Análisis de Partido</h4>
+                                <p style="color: #64748b; font-size: 12px;">Desmarques de ruptura</p>
+                            </div>
+
+                            <!-- Card Video 4 -->
+                            <div class="tarjeta-video-mini">
+                                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=400&q=80" alt="Nutrición">
+                                <h4 style="font-size: 14px;">Rutinas de Nutrición</h4>
+                                <p style="color: #64748b; font-size: 12px;">Dieta de atleta profesional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN TRIPLE: NOTICIAS, TESTIMONIOS Y GALERÍA -->
+            <section style="padding: 40px 0;">
+                <div class="contenedor">
+                    <div class="grid-3">
+                        
+                        <!-- Columna 1: Noticias -->
+                        <div class="tarjeta">
+                            <h3 style="font-size: 16px; margin-bottom: 15px;"><i class="fa-solid fa-newspaper" style="color:#00f2fe;"></i> FEED DE NOTICIAS</h3>
+                            
+                            <div class="noticia-item">
+                                <img src="img\Madrid-vs-Lisbon-Sights.jpg">
+                                <div>
+                                    <h4 style="font-size: 12px;">Pruebas en Madrid y Lisboa</h4>
+                                    <span style="font-size: 10px; color: #00f2fe;">10 OCT 2026</span>
+                                </div>
+                            </div>
+
+                            <div class="noticia-item">
+                                <img src="img\C Becas.jpg">
+                                <div>
+                                    <h4 style="font-size: 12px;">150 Becas Aprobadas</h4>
+                                    <span style="font-size: 10px; color: #ffb700;">05 OCT 2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna 2: Testimonios -->
+                        <div class="tarjeta">
+                            <h3 style="font-size: 16px; margin-bottom: 15px;"><i class="fa-solid fa-quote-left" style="color:#ffb700;"></i> TESTIMONIOS</h3>
+                            
+                            <p style="font-size: 12px; font-style: italic; color: #cbd5e1; margin-bottom: 10px;">
+                                "¡Gracias a la Fundación CR7 hoy entreno en un club profesional de Portugal!"
+                            </p>
+                            <span style="font-size: 11px; color: #ffb700; font-weight: bold;">- Mateo Fernández (Cantera Sub-18)</span>
+                        </div>
+
+                        <!-- Columna 3: Galería -->
+                        <div class="tarjeta">
+                            <h3 style="font-size: 16px; margin-bottom: 15px;"><i class="fa-solid fa-images" style="color:#10b981;"></i> GALERÍA DE FOTOS</h3>
+                            
+                            <div class="galeria-grid">
+                                <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=200&q=80" alt="Foto 1">
+                                <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=200&q=80" alt="Foto 2">
+                                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=200&q=80" alt="Foto 3">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN NUESTRA MISIÓN Y VALORES -->
+            <section class="contenedor" style="margin-bottom: 50px;">
+                <div class="tarjeta">
+                    <span class="subtitulo-seccion">// FILOSOFÍA DE TRABAJO</span>
+                    <h2 class="titulo-seccion">NUESTRA MISIÓN Y VALORES</h2>
+                    <p style="color: #94a3b8; font-size: 14px; margin-top: 10px;">
+                        En la Fundación Cristiano Ronaldo creemos que el talento sin disciplina no alcanza la grandeza. Nuestra misión es dar acceso a jóvenes futbolistas a entrenamientos de élite mundial, brindándoles herramientas para triunfar en la vida y el deporte.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- ======================================================== -->
+        <!-- PÁGINA 2: BUSCAR EQUIPOS                                 -->
+        <!-- ======================================================== -->
+        <div id="pagina-buscar-equipos" class="pagina">
+            <div class="contenedor" style="padding-top: 120px;">
+                
+                <span class="subtitulo-seccion">// BUSCAR EQUIPOS</span>
+                <h1 class="titulo-seccion">"ENCUENTRA TU OPORTUNIDAD"</h1>
+
+                <!-- BARRA DE FILTROS -->
+                <div class="tarjeta" style="margin-top: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr) 150px; gap: 15px;">
+                        
+                        <div class="campo-grupo">
+                            <label>POSICIÓN</label>
+                            <select id="filtro-posicion" class="campo-control">
+                                <option value="todas">Todas las Posiciones</option>
+                                <option value="delantero">Delantero</option>
+                                <option value="medio">Centrocampista</option>
+                                <option value="defensa">Defensa</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>EDAD</label>
+                            <select id="filtro-edad" class="campo-control">
+                                <option value="todas">Todas las Edades</option>
+                                <option value="u16">Sub-16</option>
+                                <option value="u18">Sub-18</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>PAÍS</label>
+                            <select id="filtro-pais" class="campo-control">
+                                <option value="todos">Todos los Países</option>
+                                <option value="portugal">Portugal</option>
+                                <option value="espana">España</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo" style="display: flex; align-items: flex-end;">
+                            <button class="boton boton-cyan" style="width: 100%; justify-content: center;" onclick="mostrarMensaje('Filtros aplicados correctamente.')">
+                                BUSCAR
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- LISTA DE EQUIPOS Y COLUMNA LATERAL -->
+                <div class="grid-2">
+                    <div>
+                        <h3 class="titulo-seccion" style="font-size: 18px;">OPORTUNIDADES RECIENTES</h3>
+
+                        <!-- Club 1 -->
+                        <div class="tarjeta" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <img src="img\lisboa cuje.jpg" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+                                <div>
+                                    <h4 style="font-size: 16px;">Sporting Lisbon Cantera</h4>
+                                    <p style="font-size: 12px; color: #94a3b8;">Posición: Delantero | Categoría: Sub-18 (Portugal)</p>
+                                </div>
+                            </div>
+                            <button class="boton boton-gold" onclick="mostrarMensaje('Solicitud enviada a Sporting Lisbon.')">APLICAR</button>
+                        </div>
+
+                        <!-- Club 2 -->
+                        <div class="tarjeta" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=100&q=80" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+                                <div>
+                                    <h4 style="font-size: 16px;">Real Valladolid Youth</h4>
+                                    <p style="font-size: 12px; color: #94a3b8;">Posición: Centrocampista | Categoría: Sub-16 (España)</p>
+                                </div>
+                            </div>
+                            <button class="boton boton-gold" onclick="mostrarMensaje('Solicitud enviada a Real Valladolid.')">APLICAR</button>
+                        </div>
+                    </div>
+
+                    <!-- Columna Lateral: Filtros Avanzados -->
+                    <div>
+                        <div class="tarjeta" style="border-color: #ffb700;">
+                            <h3 style="font-size: 16px; color: #ffb700; margin-bottom: 15px;">FILTROS DE BÚSQUEDA AVANZADA</h3>
+                            <div class="campo-grupo">
+                                <label><input type="checkbox" checked> Primera División</label>
+                            </div>
+                            <div class="campo-grupo">
+                                <label><input type="checkbox" checked> Segunda División</label>
+                            </div>
+                            <div class="campo-grupo">
+                                <label><input type="checkbox"> Cantera / Amateur</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ======================================================== -->
+        <!-- PÁGINA 3: CONTÁCTANOS                                    -->
+        <!-- ======================================================== -->
+        <div id="pagina-contactanos" class="pagina">
+            <div class="contenedor" style="padding-top: 120px;">
+                
+                <span class="subtitulo-seccion">// CONTÁCTANOS</span>
+                <h1 class="titulo-seccion">INFORMACIÓN DE CONTACTO</h1>
+
+                <div class="grid-2" style="margin-top: 20px;">
+                    
+                    <!-- Formulario de Contacto -->
+                    <div class="tarjeta">
+                        <h3 style="margin-bottom: 20px;">ENVÍANOS UN MENSAJE</h3>
+
+                        <form onsubmit="event.preventDefault(); mostrarMensaje('¡Mensaje enviado con éxito a la Fundación!');">
+                            <div class="campo-grupo">
+                                <label>ASUNTO</label>
+                                <select class="campo-control" required>
+                                    <option>Inscripción a Programa</option>
+                                    <option>Oportunidades de Club</option>
+                                    <option>Prensa</option>
+                                    <option>Donación</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label>NOMBRE COMPLETO *</label>
+                                <input type="text" placeholder="Tu nombre" class="campo-control" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label>CORREO ELECTRÓNICO *</label>
+                                <input type="email" placeholder="correo@ejemplo.com" class="campo-control" required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label>TELÉFONO</label>
+                                <input type="tel" placeholder="+351 0824 653 3090" class="campo-control">
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label>MENSAJE *</label>
+                                <textarea rows="4" placeholder="Escribe tu consulta..." class="campo-control" required></textarea>
+                            </div>
+
+                            <button type="submit" class="boton boton-cyan" style="width: 100%; justify-content: center;">
+                                ENVIAR MENSAJE
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Información de la Oficina Central -->
+                    <div>
+                        <div class="tarjeta">
+                            <h3 style="margin-bottom: 15px; font-size: 18px;">OFICINA CENTRAL</h3>
+                            
+                            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 10px;">
+                                <i class="fa-solid fa-location-dot" style="color: #00f2fe;"></i> <strong>Dirección:</strong> Oficinas Central 34, Lisboa, Portugal
+                            </p>
+
+                            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 10px;">
+                                <i class="fa-solid fa-phone" style="color: #ffb700;"></i> <strong>Teléfono:</strong> +351 0824 653 3090
+                            </p>
+
+                            <p style="font-size: 13px; color: #94a3b8;">
+                                <i class="fa-solid fa-envelope" style="color: #10b981;"></i> <strong>Email:</strong> info@cristianoronaldo.com
+                            </p>
+                        </div>
+
+                        <!-- Mapa simulación -->
+                        <div class="tarjeta" style="text-align: center; padding: 40px 20px;">
+                            <i class="fa-solid fa-map-location-dot" style="font-size: 40px; color: #00f2fe; margin-bottom: 10px;"></i>
+                            <h4 style="font-size: 14px;">[ MAPA DE UBICACIÓN CENTRAL ]</h4>
+                            <span style="font-size: 11px; color: #64748b;">Lisboa HQ // CR7 Foundation</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="contenedor">
+            <p>© 2026 CRISTIANO RONALDO FOUNDATION. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================== -->
+    <!-- CÓDIGO JAVASCRIPT - FÁCIL Y SIMPLE                      -->
+    <!-- ======================================================== -->
+    <script>
+        // Función para cambiar entre las páginas (Inicio, Buscar Equipos, Contacto)
+        function mostrarPagina(nombrePagina) {
+            // 1. Ocultar todas las páginas
+            const paginas = document.querySelectorAll('.pagina');
+            paginas.forEach(p => p.classList.remove('activa'));
+
+            // 2. Mostrar únicamente la página seleccionada
+            const paginaSeleccionada = document.getElementById('pagina-' + nombrePagina);
+            if (paginaSeleccionada) {
+                paginaSeleccionada.classList.add('activa');
+            }
+
+            // 3. Desplazar la pantalla arriba suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función simple para ir a una sección específica (como Entrenamiento)
+        function irASeccion(idSeccion) {
+            setTimeout(() => {
+                const elemento = document.getElementById(idSeccion);
+                if (elemento) {
+                    elemento.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // Función para mostrar mensajes en pantalla al hacer clic en botones
+        function mostrarMensaje(texto) {
+            alert(texto);
+        }
+    </script>
+</body>
+</html>
