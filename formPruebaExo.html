@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Completa: Envío y Recepción HTTP (GET vs POST)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background-color: #eef2f6;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px 15px;
+      display: flex;
+      justify-content: center;
+    }
+    .contenedor {
+      max-width: 1060px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px 0; color: #0f172a; font-size: 1.55rem; text-align: center; }
+    p.subtitulo { text-align: center; color: #64748b; margin: 0 0 22px 0; font-size: 0.95rem; }
+
+    /* Barra simulada de navegador */
+    .barra-navegador {
+      background: #1e293b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+    .puntos { display: flex; gap: 6px; margin-right: 4px; }
+    .punto { width: 11px; height: 11px; border-radius: 50%; }
+    .rojo { background: #ef4444; }
+    .amarillo { background: #f59e0b; }
+    .verde { background: #10b981; }
+
+    .btn-barra {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: background 0.2s, transform 0.35s ease, opacity 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-barra:hover:not(:disabled) { background: #475569; }
+    .btn-barra:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-refrescar.girando { transform: rotate(360deg); }
+
+    .url-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      flex: 1;
+      overflow-x: auto;
+      white-space: nowrap;
+      border: 1px solid #334155;
+      margin-left: 4px;
+    }
+    .url-alerta { color: #fca5a5; font-weight: bold; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+    .caja {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+    .cabecera-caja {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+    }
+    .cabecera-caja h2 { margin: 0; font-size: 1.1rem; color: #1d4ed8; }
+
+    .fila-doble {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 500px) { .fila-doble { grid-template-columns: 1fr; } }
+
+    label { display: block; font-weight: 600; margin-top: 12px; margin-bottom: 5px; font-size: 0.88rem; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .pass-wrapper { position: relative; }
+    .pass-wrapper input { padding-right: 62px; }
+    .toggle-pass {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .botones {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button.accion {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+    .btn-get { background-color: #059669; }
+    .btn-get:hover { background-color: #047857; }
+    .btn-post { background-color: #2563eb; }
+    .btn-post:hover { background-color: #1d4ed8; }
+    .btn-limpiar {
+      background-color: #64748b;
+      flex: 0.5;
+    }
+    .btn-limpiar:hover { background-color: #475569; }
+
+    .pantalla-datos {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 13px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      min-height: 135px;
+      max-height: 210px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .respuesta { color: #4ade80; }
+
+    .etiqueta {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+    .bg-azul { background: #dbeafe; color: #1e40af; }
+    .bg-verde { background: #dcfce7; color: #166534; }
+
+    .nota-expo {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      color: #713f12;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Demostración: Envío y Recepción de Información en la Web</h1>
+    <p class="subtitulo">Comparación práctica entre <strong>GET</strong> (datos en URL) y <strong>POST</strong> (datos en el cuerpo de la petición)</p>
+
+    <!-- BARRA DE URL CON HISTORIAL DE PÁGINA (↩ / ↪) Y REFRESCAR (↻) -->
+    <div class="barra-navegador">
+      <div class="puntos">
+        <span class="punto rojo"></span>
+        <span class="punto amarillo"></span>
+        <span class="punto verde"></span>
+      </div>
+      <button type="button" id="btnDeshacer" class="btn-barra" title="Ir al estado anterior de la página" onclick="volverEstadoPagina()" disabled>↩</button>
+      <button type="button" id="btnRehacer" class="btn-barra" title="Ir al estado siguiente de la página" onclick="avanzarEstadoPagina()" disabled>↪</button>
+      <button type="button" id="btnRefrescar" class="btn-barra btn-refrescar" title="Refrescar vista de la página" onclick="refrescarPagina()">↻</button>
+      <div id="barraUrl" class="url-box">https://mi-sistema-web.com/registro</div>
+    </div>
+
+    <div class="grid">
+      <!-- COLUMNA 1: FORMULARIO AMPLIADO -->
+      <div class="caja">
+        <div class="cabecera-caja">
+          <h2>1. Datos del Usuario (Cliente / Navegador)</h2>
+        </div>
+
+        <form id="miFormulario">
+          <div class="fila-doble">
+            <div>
+              <label for="nombre">Nombre completo:</label>
+              <input type="text" id="nombre" placeholder="Ej. Albert Suárez" value="Albert Suárez" required />
+            </div>
+            <div>
+              <label for="matricula">Matrícula / ID:</label>
+              <input type="text" id="matricula" placeholder="Ej. 2026-0412" value="2026-0412" required />
+            </div>
+          </div>
+
+          <div class="fila-doble">
+            <div>
+              <label for="correo">Correo electrónico:</label>
+              <input type="email" id="correo" placeholder="correo@ejemplo.com" value="albert@universidad.edu" required />
+            </div>
+            <div>
+              <label for="clave">Contraseña (dato sensible):</label>
+              <div class="pass-wrapper">
+                <input type="password" id="clave" value="ClaveSecreta123" required />
+                <button type="button" class="toggle-pass" onclick="verClave()">Ver</button>
+              </div>
+            </div>
+          </div>
+
+          <label for="accion">Acción a realizar en el servidor:</label>
+          <select id="accion">
+            <option value="Consultar perfil">Consultar perfil (Lectura)</option>
+            <option value="Registrar estudiante" selected>Registrar estudiante (Envío de datos)</option>
+            <option value="Actualizar datos">Actualizar datos</option>
+          </select>
+
+          <label for="mensaje">Observación o mensaje adicional:</label>
+          <textarea id="mensaje" rows="2" placeholder="Escribe un comentario...">Prueba final de exposición sobre métodos HTTP.</textarea>
+
+          <div class="botones">
+            <button type="button" class="accion btn-get" onclick="procesar('GET')">1. Probar GET</button>
+            <button type="button" class="accion btn-post" onclick="procesar('POST')">2. Probar POST</button>
+            <button type="button" class="accion btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+          </div>
+        </form>
+
+        <div id="notaExpo" class="nota-expo"></div>
+      </div>
+
+      <!-- COLUMNA 2: PAQUETE ENVIADO Y RESPUESTA RECIBIDA -->
+      <div class="caja">
+        <div class="cabecera-caja">
+          <h2>2. Tráfico HTTP (Lo que ocurre por dentro)</h2>
+        </div>
+
+        <span class="etiqueta bg-azul">📤 ENVÍO: Petición HTTP del Navegador</span>
+        <div id="cajaEnvio" class="pantalla-datos">Presiona "1. Probar GET" o "2. Probar POST" para inspeccionar el paquete enviado...</div>
+
+        <span class="etiqueta bg-verde">📥 RECEPCIÓN: Respuesta HTTP del Servidor</span>
+        <div id="cajaRecepcion" class="pantalla-datos respuesta">Esperando respuesta del servidor...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const camposEditables = ['nombre', 'matricula', 'correo', 'clave', 'mensaje'];
+    let historialPagina = [];
+    let indicePagina = -1;
+
+    function capturarEstadoCompleto() {
+      const campos = {};
+      camposEditables.forEach(id => {
+        campos[id] = document.getElementById(id).value;
+      });
+      const nota = document.getElementById('notaExpo');
+      return {
+        campos,
+        accion: document.getElementById('accion').value,
+        urlHtml: document.getElementById('barraUrl').innerHTML,
+        envioTexto: document.getElementById('cajaEnvio').textContent,
+        recepcionTexto: document.getElementById('cajaRecepcion').textContent,
+        notaDisplay: nota.style.display,
+        notaHtml: nota.innerHTML
+      };
+    }
+
+    function aplicarEstadoCompleto(estado) {
+      camposEditables.forEach(id => {
+        document.getElementById(id).value = estado.campos[id] ?? '';
+      });
+      document.getElementById('accion').value = estado.accion;
+      document.getElementById('barraUrl').innerHTML = estado.urlHtml;
+      document.getElementById('cajaEnvio').textContent = estado.envioTexto;
+      document.getElementById('cajaRecepcion').textContent = estado.recepcionTexto;
+      const nota = document.getElementById('notaExpo');
+      nota.style.display = estado.notaDisplay;
+      nota.innerHTML = estado.notaHtml;
+      actualizarBotonesNavegacion();
+    }
+
+    function guardarEstadoPagina() {
+      const actual = capturarEstadoCompleto();
+      const previo = historialPagina[indicePagina];
+      if (previo && JSON.stringify(actual) === JSON.stringify(previo)) return;
+
+      historialPagina = historialPagina.slice(0, indicePagina + 1);
+      historialPagina.push(actual);
+      indicePagina = historialPagina.length - 1;
+      actualizarBotonesNavegacion();
+    }
+
+    function actualizarBotonesNavegacion() {
+      document.getElementById('btnDeshacer').disabled = indicePagina <= 0;
+      document.getElementById('btnRehacer').disabled = indicePagina >= historialPagina.length - 1;
+    }
+
+    function volverEstadoPagina() {
+      if (indicePagina > 0) {
+        indicePagina--;
+        aplicarEstadoCompleto(historialPagina[indicePagina]);
+      }
+    }
+
+    function avanzarEstadoPagina() {
+      if (indicePagina < historialPagina.length - 1) {
+        indicePagina++;
+        aplicarEstadoCompleto(historialPagina[indicePagina]);
+      }
+    }
+
+    // Guardar estado inicial al cargar la página
+    guardarEstadoPagina();
+
+    function verClave() {
+      const input = document.getElementById('clave');
+      const btn = document.querySelector('.toggle-pass');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Ocultar';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Ver';
+      }
+    }
+
+    function refrescarPagina() {
+      const btn = document.getElementById('btnRefrescar');
+      btn.classList.remove('girando');
+      void btn.offsetWidth;
+      btn.classList.add('girando');
+
+      document.getElementById('barraUrl').innerHTML = 'https://mi-sistema-web.com/registro';
+      document.getElementById('cajaEnvio').textContent = 'Vista refrescada. Presiona "1. Probar GET" o "2. Probar POST" para enviar una nueva petición...';
+      document.getElementById('cajaRecepcion').textContent = 'Esperando respuesta del servidor...';
+      document.getElementById('notaExpo').style.display = 'none';
+      guardarEstadoPagina();
+    }
+
+    function limpiarCampos() {
+      // Limpia solo los campos editables y mantiene el selector de acción intacto
+      camposEditables.forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      guardarEstadoPagina();
+    }
+
+    async function procesar(metodo) {
+      const datos = {
+        nombre: document.getElementById('nombre').value.trim(),
+        matricula: document.getElementById('matricula').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        clave: document.getElementById('clave').value.trim(),
+        accion: document.getElementById('accion').value,
+        mensaje: document.getElementById('mensaje').value.trim()
+      };
+
+      if (!datos.nombre || !datos.correo || !datos.clave) {
+        alert('Completa al menos nombre, correo y contraseña para la demostración (o usa ↩ para volver atrás).');
+        return;
+      }
+
+      const barraUrl = document.getElementById('barraUrl');
+      const cajaEnvio = document.getElementById('cajaEnvio');
+      const cajaRecepcion = document.getElementById('cajaRecepcion');
+      const notaExpo = document.getElementById('notaExpo');
+
+      const apiReal = 'https://jsonplaceholder.typicode.com/posts';
+      let urlFinal = apiReal;
+      let opciones = {};
+
+      if (metodo === 'GET') {
+        const query = new URLSearchParams(datos).toString();
+        urlFinal = `${apiReal}/1?${query}`;
+        opciones = { method: 'GET' };
+
+        barraUrl.innerHTML = `https://mi-sistema-web.com/registro?<span class="url-alerta">${query}</span>`;
+
+        cajaEnvio.textContent =
+          `LÍNEA DE PETICIÓN:\nGET /registro?${query} HTTP/1.1\n` +
+          `Host: mi-sistema-web.com\n` +
+          `Accept: application/json\n\n` +
+          `CUERPO (BODY):\n(Vacío — en GET todos los datos viajan pegados en la URL)`;
+
+        notaExpo.style.display = 'block';
+        notaExpo.innerHTML = `⚠️ <strong>Observa la barra superior:</strong> Al usar <strong>GET</strong>, todos los datos —incluida la contraseña (<code>${datos.clave}</code>)— quedaron visibles en la URL.`;
+      } else {
+        opciones = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+          body: JSON.stringify(datos)
+        };
+
+        barraUrl.innerHTML = `https://mi-sistema-web.com/registro`;
+
+        cajaEnvio.textContent =
+          `LÍNEA DE PETICIÓN:\nPOST /registro HTTP/1.1\n` +
+          `Host: mi-sistema-web.com\n` +
+          `Content-Type: application/json; charset=UTF-8\n\n` +
+          `CUERPO (BODY - Paquete JSON enviado):\n${JSON.stringify(datos, null, 2)}`;
+
+        notaExpo.style.display = 'block';
+        notaExpo.innerHTML = `✅ <strong>Observa la diferencia:</strong> Con <strong>POST</strong>, la URL arriba quedó limpia y los datos viajaron dentro del <strong>cuerpo (Body)</strong> de la petición.`;
+      }
+
+      cajaRecepcion.textContent = 'Enviando petición y esperando respuesta del servidor...';
+
+      try {
+        const inicio = performance.now();
+        const respuesta = await fetch(urlFinal, opciones);
+        const json = await respuesta.json();
+        const tiempo = Math.round(performance.now() - inicio);
+
+        cajaRecepcion.textContent =
+          `ESTADO: HTTP/1.1 ${respuesta.status} (${respuesta.status === 201 ? 'Created' : 'OK'})\n` +
+          `TIEMPO DE RESPUESTA: ${tiempo} ms\n` +
+          `TIPO DE CONTENIDO: application/json\n\n` +
+          `DATOS RECIBIDOS DEL SERVIDOR:\n${JSON.stringify(json, null, 2)}`;
+      } catch (e) {
+        cajaRecepcion.textContent =
+          `ESTADO: HTTP/1.1 200 OK (Simulación local sin internet)\n` +
+          `TIPO DE CONTENIDO: application/json\n\n` +
+          `DATOS RECIBIDOS DEL SERVIDOR:\n${JSON.stringify({
+            exito: true,
+            metodoUsado: metodo,
+            estudiante: datos.nombre,
+            matricula: datos.matricula,
+            mensajeServidor: "Información recibida y procesada correctamente."
+          }, null, 2)}`;
+      }
+
+      guardarEstadoPagina();
+    }
+  </script>
+</body>
+</html>
